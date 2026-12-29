@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+sjxbC/dSr+LgCoShJacN0luKAZxMvqcvVV+6LOt7jg='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="theme-color" content="#132a3a">
+<title>JM7GTK | 交信データ管理</title>
+<style>
+:root{color-scheme:light;--navy:#132a3a;--ink:#1b303d;--muted:#526977;--accent:#087f78;--line:#dce5e8;--bg:#f0f4f5;--white:#fff;--soft:#e7f4f1;--danger:#a33a27}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0;background:var(--bg);color:var(--ink);font-family:"BIZ UDPGothic","Yu Gothic UI",Meiryo,system-ui,sans-serif;font-size:16px;line-height:1.65;font-variant-numeric:tabular-nums}
+a{color:#066a73;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e8a62e;outline-offset:3px}
+header{background:var(--navy);color:#fff;padding:28px 24px 22px} .wrap{max-width:1160px;margin:auto}.brand{display:flex;align-items:center;justify-content:space-between;gap:14px}.callsign{font-family:system-ui,sans-serif;font-weight:800;font-size:42px;letter-spacing:.07em;line-height:1.15;margin:0}.sub{font-size:16px;margin:5px 0 0;color:#d1e2e8}.stamp{font-size:13px;text-align:right;color:#c7dce5}.stamp strong{display:block;font-size:17px;color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}nav a{border:1px solid #46606e;border-radius:6px;padding:6px 13px;color:#f4f9fb;font-size:14px;white-space:nowrap}nav a:hover{background:#254759;text-decoration:none}
+main{padding:24px 20px 52px}.section{margin:0 0 30px}.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}.section-head h2{margin:0;font-size:23px;line-height:1.4}.section-head a{font-size:14px}.note{font-size:13px;color:var(--muted);margin:8px 0}.notice{background:#fff7e2;border-left:4px solid #c79129;padding:10px 14px;margin:0 0 22px;font-size:14px;color:#58451d;border-radius:4px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metric,.panel,.link-group{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 4px #18374208}.metric{padding:16px 17px;min-width:0}.metric .label{font-weight:600;color:var(--muted);font-size:14px}.num{font-family:system-ui,sans-serif;font-weight:730;font-size:clamp(24px,3.2vw,35px);line-height:1.3;letter-spacing:-.04em;color:var(--navy);margin:7px 0}.num small{font-size:.53em;color:var(--muted);letter-spacing:0}.metric a{display:inline-block;font-size:13px;margin-top:4px}.bar{height:8px;background:#e4ebee;border-radius:6px;overflow:hidden}.bar span{display:block;height:100%;background:var(--accent);border-radius:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.panel{padding:20px;min-width:0}.panel h3{margin:0 0 13px;font-size:18px}.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}.tabs{display:flex;gap:3px;flex-wrap:wrap;background:#eaf0f2;padding:4px;border-radius:7px}.tabs button{border:0;border-radius:5px;background:transparent;color:#465f6d;font-size:14px;padding:7px 11px;min-height:40px;font-weight:650;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--navy);color:#fff}.table-scroll{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}th,td{text-align:right;padding:9px 7px;border-bottom:1px solid #e8eef0}th{color:var(--muted);font-size:12px;font-weight:650;background:#f4f7f8}th:first-child,td:first-child{text-align:left}tbody tr:first-child{background:var(--soft);font-weight:700}td.missing{color:var(--danger)} .chart-list{display:grid;gap:13px}.chart-row{display:grid;grid-template-columns:92px 1fr 65px;align-items:center;gap:9px;font-size:14px}.chart-row strong{text-align:right}.chart-row .bar{height:11px}.qsl-row{margin:12px 0}.qsl-label{display:flex;justify-content:space-between;gap:6px;font-size:14px;margin-bottom:6px}.qsl-label span:first-child{font-weight:600}.qsl-label strong{white-space:nowrap}.qsl-row .bar{height:10px}.qsl-row:last-child .bar span{background:#136aab}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:14px}.filters label{display:grid;gap:4px;font-size:13px;font-weight:650;color:var(--muted)}input,select{font:inherit;min-height:42px;padding:8px 12px;border:1px solid #a9bec7;border-radius:6px;background:white;color:var(--ink)}.search-label{flex:1;min-width:170px}.filter-label{min-width:145px}.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.link-group{overflow:hidden}.link-group h3{font-size:15px;margin:0;padding:12px 15px;background:#e6eef0;color:#284553}.link-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-top:1px solid #edf1f2;font-size:14px;min-height:46px;font-weight:600}.link-item:after{content:"↗";margin-left:auto;font-weight:600;color:#718995}.link-item:hover{background:#eff7f7;text-decoration:none}.link-item .tag{font-size:11px;background:#edf4f4;padding:1px 5px;border-radius:3px;color:#53717b;margin-left:auto}.link-item .tag+span{display:none}.empty{background:white;border:1px solid var(--line);padding:18px;border-radius:8px;color:var(--muted)}footer{border-top:1px solid var(--line);padding:22px 20px;color:var(--muted);font-size:13px}footer a{display:inline-block;margin:0 12px 4px 0}
+@media(max-width:850px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.groups{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){header{padding:20px 14px 16px}.callsign{font-size:34px}.sub{font-size:13px}.stamp{font-size:11px}.stamp strong{font-size:13px}nav{margin-top:15px;gap:5px}nav a{padding:6px 8px;font-size:12px}main{padding:16px 12px 36px}.section-head h2{font-size:20px}.section-head a{font-size:12px}.metrics{gap:8px}.metric{padding:12px}.metric .label{font-size:12px}.num{font-size:27px}.panel{padding:14px}.groups{grid-template-columns:1fr}.chart-row{grid-template-columns:75px 1fr 60px}.filters{gap:7px}.filter-label{min-width:0;flex:1}.search-label{flex:1 0 100%}th,td{padding:8px 5px;font-size:13px}.tabs button{padding:6px 9px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div><h1 class="callsign">JM7GTK</h1><p class="sub">交信データ管理</p></div><div class="stamp">公開データ基準日<strong>2026/11/15</strong></div></div>
+<nav aria-label="ページ内メニュー"><a href="#overview">交信概要</a><a href="#awards">アワード</a><a href="#statistics">交信統計</a><a href="#resources">集計表・地図</a></nav>
+</div></header>
+<main class="wrap">
+<p class="notice"><strong>試作版 V01</strong>　既存の公開集計表から確認できた数値を掲載しています。HAMLOGとの自動連携はまだ実装していません。</p>
+<section class="section" id="overview"><div class="section-head"><h2>交信概要</h2><a href="#resources">全集計表へ</a></div>
+<div class="metrics">
+<article class="metric"><div class="label">総交信数</div><div class="num">62,072 <small>QSO</small></div><div class="note">QSO Count・Mixed</div></article>
+<article class="metric"><div class="label">CFM数</div><div class="num">54,806 <small>件</small></div><div class="bar" role="img" aria-label="CFM率88.3パーセント"><span style="width:88.3%"></span></div><div class="note">CFM率 88.3%</div></article>
+<article class="metric"><div class="label">WACA Mixed</div><div class="num">809 <small>/ 815 市</small></div><div class="bar" role="img" aria-label="達成率99.3パーセント"><span style="width:99.26%"></span></div><div class="note">未CFM 6市（表内基準）</div></article>
+<article class="metric"><div class="label">DXCC Mixed</div><div class="num">241 <small>CFM</small></div><div class="note">LoTWによる集計</div></article>
+</div></section>
+<section class="section" id="awards"><div class="section-head"><h2>アワード達成状況</h2></div>
+<div class="two">
+<article class="panel"><h3>WACA（市）</h3><div class="controls"><div class="tabs" role="group" aria-label="WACAモード" id="waca-tabs"><button type="button" data-mode="Mixed" aria-pressed="true">Mixed</button><button type="button" data-mode="CW" aria-pressed="false">CW</button><button type="button" data-mode="Digital" aria-pressed="false">Digital</button></div></div><div class="table-scroll"><table><thead><tr><th scope="col">Band</th><th scope="col">Wkd</th><th scope="col">Cfm</th><th scope="col">未CFM</th><th scope="col">達成率</th></tr></thead><tbody id="waca-rows"></tbody></table></div><p class="note">既存表に記載の815市を基準に計算。確認済みのバンドを表示。</p></article>
+<article class="panel"><h3>DXCC（LoTW）</h3><div class="controls"><div class="tabs" role="group" aria-label="DXCCモード" id="dxcc-tabs"><button type="button" data-mode="Mixed" aria-pressed="true">Mixed</button><button type="button" data-mode="CW" aria-pressed="false">CW</button><button type="button" data-mode="Digital" aria-pressed="false">Digital</button></div></div><div class="table-scroll"><table><thead><tr><th scope="col">Band</th><th scope="col">CFM</th></tr></thead><tbody id="dxcc-rows"></tbody></table></div><p class="note">LoTWのCFMエンティティ数。全バンドは重複を除いた集計値。</p></article>
+</div></section>
+<section class="section" id="statistics"><div class="section-head"><h2>交信・QSL統計</h2></div>
+<div class="two">
+<article class="panel"><h3>主なモード別交信数</h3><div id="mode-chart" class="chart-list"></div><p class="note">QSO Countの確認済みモードから抜粋。</p></article>
+<article class="panel"><h3>QSL受領状況</h3><div id="qsl-chart"></div><p class="note">CFM Statusの集計母数：62,094件。QSO CountのMixed合計とは一致していないため、元表の値を別々に掲載しています。各種別は重複する場合があります。</p></article>
+</div></section>
+<section class="section" id="resources"><div class="section-head"><h2>集計表・地図</h2><span class="note" id="count" aria-live="polite"></span></div>
+<p class="note">詳細な地域別・バンド別の集計は、これまでのOneDrive集計表とGoogleマイマップで閲覧できます。</p>
+<div class="filters"><label class="search-label">検索<input id="search" type="search" placeholder="例：JCC、DXCC、町、CW" autocomplete="off"></label><label class="filter-label">分類<select id="category"><option value="">すべて</option><option value="国内">国内アワード</option><option value="海外">海外アワード</option><option value="統計">交信統計・地図</option></select></label><label class="filter-label">モード<select id="mode-filter"><option value="">すべて</option><option>Mixed</option><option>CW</option><option>Digital</option></select></label></div>
+<div id="groups" class="groups"></div><p id="empty" class="empty" hidden>該当する集計表がありません。検索条件を変更してください。</p>
+<noscript><p>JavaScriptが無効です。<a href="https://my-qso-data.blog.jp/">従来の集計表一覧</a>をご利用ください。</p></noscript>
+</section>
+</main>
+<footer><div class="wrap"><div><strong>JM7GTK</strong>　個人用交信実績・アワード管理サイト</div><div><a href="https://my-qso-data.blog.jp/" target="_blank" rel="noopener noreferrer">従来のブログ ↗</a><a href="#overview">ページ上部へ</a></div><div>V01 / 公開データによる試作版</div></div></footer>
+<script>
+"use strict";
+const waca = {
+ Mixed:[["ALL",810,809],["160m",380,363],["80m",635,622],["40m",793,789],["30m",470,464],["20m",453,433],["17m",373,360],["15m",440,420],["12m",222,216],["10m",358,342]],
+ CW:[["ALL",735,725],["160m",153,139],["80m",337,315],["40m",663,648],["30m",229,225],["20m",350,327],["17m",78,76],["15m",208,191],["12m",55,53],["10m",153,139]],
+ Digital:[["ALL",770,768],["160m",318,306],["80m",569,561],["40m",754,750],["30m",386,380],["20m",266,249],["17m",340,328],["15m",349,338],["12m",185,180],["10m",285,275]]
+};
+const bands=["ALL","160m","80m","40m","30m","20m","17m","15m","12m","10m","6m"];
+const dxcc={Mixed:[241,10,19,104,111,188,142,172,133,150,35],CW:[130,4,8,54,22,89,26,81,22,51,1],Digital:[231,8,17,94,104,174,133,159,126,141,35]};
+const sheets=[
+["国内","都道府県・エリア","AJD","","AgTTfnweNkDfwEFvh","Mw4S94"],["国内","都道府県・エリア","WAJA","","AgTpCtA-IGA9Kvhyq","SExi8A"],
+["国内","市（JCC / WACA）","WACA Mixed","Mixed","AgTJ682xUtN4y8x--","Atfqcy"],["国内","市（JCC / WACA）","JCC未CFM一覧","Mixed","AhRq0UIuzomNn-Lpl","RCXdQn"],["国内","市（JCC / WACA）","WACA CW","CW","AgTMSDJSjfAlF06_C","V5lFSk"],["国内","市（JCC / WACA）","WACA Digital","Digital","AgTfdA_LiWCzXxb_X","IPPl99"],
+["国内","郡（JCG / WAGA）","WAGA Mixed","Mixed","AgTiE0uOAbz6PkFAF","0Nvacd"],["国内","郡（JCG / WAGA）","JCG未CFM一覧","Mixed","AhRnjmu5l4v6OXUgW","CBwgxL"],["国内","郡（JCG / WAGA）","WAGA CW","CW","AgTUQ25u3h6b00VsB","8kGWxf"],["国内","郡（JCG / WAGA）","WAGA Digital","Digital","AgTbINGlrOH9tZvbu","ysYbPM"],
+["国内","区（WAKU）","WAKU Mixed","Mixed","AgTku-578gLdRgqwC","BwDgd2"],["国内","区（WAKU）","区 未CFM一覧","Mixed","AhRzk2_5ON-qQUPX7","Y4HtYs"],["国内","区（WAKU）","WAKU CW","CW","AgSCA4Ib-mPdvBUKR","Gx5mhl"],["国内","区（WAKU）","WAKU Digital","Digital","AgSIjHyoSce6t5B6Q","ZEL8ek"],
+["国内","町","町 Mixed","Mixed","AgSVAoGb_O-8oNq6o","rddCCO"],["国内","町","町 未CFM一覧","Mixed","AhRuF9aYsZW6CwNA2","D2qClC"],["国内","町","町 CW","CW","AgSZvXv-5Pxyw4ZrG","zfxxBr"],["国内","町","町 Digital","Digital","AgSsyo7gybyTZvZ0y","7YXAJ4"],
+["国内","村","村 Mixed","Mixed","AgSEjgUJ20PaKY6e7","Y2mg4s"],["国内","村","村 未CFM一覧","Mixed","AhR3R11cNWqTmBxhc","liw3cN"],["国内","村","村 CW","CW","AgjH4j263_masv6Mh","rUy3bt"],["国内","村","村 Digital","Digital","AgSSUWnlvjSXT-W63","GEsttP"],
+["海外","海外・その他","ADXA","","AgSpwpaV8X50efcPa","FXfMkq"],["海外","海外・その他","WAC","","AgScZk2Iano76dPO0","vFLWhO"],
+["海外","DXCC","DXCC Mixed","Mixed","AgSg8V-htHvbjGN_a","hoRqmF"],["海外","DXCC","DXCC CW","CW","AgS3-EvNADfWNI-SC","YhUXEe"],["海外","DXCC","DXCC Digital","Digital","AgSnY0mSUU1VELRMX","JRbHX6"],
+["海外","海外・その他","WAS","","AgSz1SIaCOVyRizRB","Arf3By"],["海外","海外・その他","WAZ","","AgS5LqfJxccoxP-rl","LuNqEa"],["海外","海外・その他","WIZ","","AgS9RsqhCwYRch3IW","SMNerQ"],
+["統計","交信・QSL統計","QSO Count","","AgTGswP3_Wcmpzn8C","q5WMq1"],["統計","交信・QSL統計","CFM Status","","AgTCCJVpbj-wI7Bum","bBNFLL"]
+].map(([category,group,name,mode,id,key])=>({category,group,name,mode,url:"https://1drv.ms/x/s!AvBWWcvJ7aj"+id+"?e="+key,kind:"Excel"}));
+const resources=sheets.concat([
+{category:"統計",group:"交信マップ",name:"市区町村交信チェック",mode:"",url:"https://www.google.com/maps/d/viewer?mid=1Nmc1ROC3BF7ZsB1FUnxPeKqRIabidi0",kind:"地図"},
+{category:"統計",group:"交信マップ",name:"DXCC交信チェック",mode:"",url:"https://www.google.com/maps/d/viewer?mid=1pMMkMfEmBllajuDhUhfShUnwr5DHWEo7",kind:"地図"}
+]);
+const fmt=n=>n.toLocaleString("ja-JP");
+function text(tag,value,cls){const el=document.createElement(tag);el.textContent=value;if(cls)el.className=cls;return el}
+function fillTable(id,rows){const body=document.getElementById(id);body.replaceChildren();for(const row of rows){const tr=document.createElement("tr");row.forEach((v,i)=>{const cell=text(i===0?"th":"td",v);if(i===0)cell.scope="row";if(id==="waca-rows"&&i===3)cell.className="missing";tr.append(cell)});body.append(tr)}}
+function setMode(kind,mode){const tabs=document.getElementById(kind+"-tabs");for(const b of tabs.querySelectorAll("button"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));if(kind==="waca")fillTable("waca-rows",waca[mode].map(([b,w,c])=>[b,fmt(w),fmt(c),fmt(815-c),(c/815*100).toFixed(1)+"%"]));else fillTable("dxcc-rows",bands.map((b,i)=>[b,fmt(dxcc[mode][i])]));}
+for(const kind of ["waca","dxcc"]){document.getElementById(kind+"-tabs").addEventListener("click",e=>{const button=e.target.closest("button");if(button&&Object.hasOwn(kind==="waca"?waca:dxcc,button.dataset.mode))setMode(kind,button.dataset.mode)});setMode(kind,"Mixed")}
+function makeBar(p,label){const bar=document.createElement("div");bar.className="bar";bar.setAttribute("role","img");bar.setAttribute("aria-label",label);const span=document.createElement("span");span.style.width=Math.max(0,Math.min(100,p))+"%";bar.append(span);return bar}
+for(const [mode,count] of [["FT8",38040],["CW",19056],["JT65",3372],["FT4",811],["RTTY",396]]){const row=document.createElement("div");row.className="chart-row";row.append(text("span",mode),makeBar(count/38040*100,mode+" "+fmt(count)+"件"),text("strong",fmt(count)));document.getElementById("mode-chart").append(row)}
+for(const [label,n,p] of [["紙カード",18745,30.2],["eQSL",34970,56.3],["hQSL",14823,23.9],["LoTW",28788,46.4],["電子QSL全体",47193,76]]){const row=document.createElement("div");row.className="qsl-row";const lab=document.createElement("div");lab.className="qsl-label";lab.append(text("span",label),text("strong",fmt(n)+"件 / "+p.toFixed(1)+"%"));row.append(lab,makeBar(p,label+" "+p.toFixed(1)+"%"));document.getElementById("qsl-chart").append(row)}
+const norm=s=>s.normalize("NFKC").toLowerCase().trim();
+function renderResources(){const q=norm(document.getElementById("search").value),cat=document.getElementById("category").value,mode=document.getElementById("mode-filter").value;const filtered=resources.filter(r=>(!cat||r.category===cat)&&(!mode||r.mode===mode)&&q.split(/\s+/).every(word=>norm(r.group+" "+r.name+" "+r.category+" "+r.mode).includes(word)));const container=document.getElementById("groups");container.replaceChildren();const groups=new Map();for(const r of filtered){if(!groups.has(r.group))groups.set(r.group,[]);groups.get(r.group).push(r)}for(const [group,items] of groups){const section=document.createElement("section");section.className="link-group";section.append(text("h3",group));for(const r of items){const a=text("a",r.name,"link-item");a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";a.append(text("span",r.kind,"tag"));section.append(a)}container.append(section)}document.getElementById("count").textContent=filtered.length+" / "+resources.length+"件";document.getElementById("empty").hidden=filtered.length!==0}
+for(const id of ["search","category","mode-filter"])document.getElementById(id).addEventListener(id==="search"?"input":"change",renderResources);renderResources();
+</script>
+</body>
+</html>
